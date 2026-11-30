@@ -5,7 +5,7 @@ description: Take a large feature spanning Nuxt and a NestJS or Laravel backend 
 
 # Feat Spec
 
-**Framework versions:** Use Nuxt 4 for Nuxt work. When Vuetify is involved, use Vuetify 4. Apply these versions to designs, examples, implementation, and reviews.
+**Framework versions:** Use the framework versions installed in the target workspace when prototyping an existing application. Otherwise, use Nuxt 4 and, when applicable, Vuetify 4 for designs, examples, implementation, and reviews.
 
 Use this skill when the request changes both frontend and backend in the same feature slice, or when frontend delivery depends on a new or changed backend contract.
 The feature changes both frontend and backend; the repository decides whether that backend is NestJS or Laravel.
@@ -22,7 +22,7 @@ This skill does not replace the platform-specific think skills. Close the shared
 
 1. Close the domain and Gherkin. Use `nuxt-think` to design the flow from the scenarios, including the data, permissions, transitions, and feedback the UI needs. Keep endpoints, payload formats, and persistence provisional until backend design.
 2. Resolve whether to prototype. Follow the user's explicit choice. If the choice is unspecified, ask the user whether to build and review the prototype or proceed with the design and available references. Recommend one based on the scope and wait for the answer. If the user explicitly skips the prototype, record the decision and continue to backend design without a prototype approval step.
-3. If the user chooses a prototype, use `nuxt-design` to cover all screens and applicable states of the feature. Present the working demo, the screen and state coverage, and any gaps in browser verification. Wait for explicit user approval before starting backend design. If the user requests changes, update the affected views and ask for approval of that revision. Record the approved reference and the user's decision with the feature artifacts.
+3. If the user chooses a prototype, use `nuxt-design` and its [prototype workflow](../nuxt-design/SKILL.md#prototype-for-fullstack-planning). Pass the actual product routes, host components, where each change appears, user-specified components, and the scope of layout changes for existing flows. Present the working demo, screen and state coverage, comparison with the current screen where applicable, and any gaps in browser verification. Wait for explicit user approval before starting backend design. If the user requests changes, record the decisions, update the affected views, and ask for approval of that revision. Record the approved reference and the user's decision with the feature artifacts.
 4. Inspect the repository and invoke `nestjs-think` or `laravel-think` for the detected backend. Use the closed scenarios and frontend decisions to close transport and persistence viability.
 5. Check the backend design against the UI decisions and scenarios. Resolve transport details that preserve visible behavior during the handoff. If the contract requires a change to approved screens, states, permissions, or transitions, update the affected specifications and ask the user to approve the affected prototype again before planning.
 6. Publish `openapi.yaml` with `doc-openapi` for new or changed HTTP contracts. For existing HTTP contracts used as-is, cite the existing source. For other integrations, carry the closed event or state contract into the plan. Save the joint plan and stop there unless the user also requested implementation.
