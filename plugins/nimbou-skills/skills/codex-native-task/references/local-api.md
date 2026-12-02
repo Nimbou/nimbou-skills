@@ -28,9 +28,11 @@ Follow the checkout preparation in `SKILL.md` before running `create`. Use `nimb
   --receipt "$task_receipt" --authorized
 ```
 
-The prompt file describes the task, authorized actions and restrictions. When executing a plan, also include the source checkout, plan path, target worktree and any pending decisions. The receipt contains a request fingerprint and IDs, not prompt text or credentials. A changed prompt is a different request: do not create another receipt to retry an uncertain original operation.
+The prompt file describes the task, authorized actions and restrictions. When executing a plan, also include the source checkout, plan path, verified plan commit, target worktree and any pending decisions. The receipt contains a request fingerprint and IDs, not prompt text or credentials. A changed prompt is a different request: do not create another receipt to retry an uncertain original operation.
 
 Mutation sequence: persist intent → `thread/start` (`cwd`, `model`, `config.model_reasoning_effort`, `sandbox: "danger-full-access"`, `approvalPolicy: "never"`, `ephemeral: false`) → persist native ID and effective configuration → verify model, effort, checkout, `sandbox: {"type": "dangerFullAccess"}` and `approvalPolicy: "never"` → `thread/name/set` → persist turn intent → `turn/start` (`model`, `effort`, `cwd`, `sandboxPolicy: {"type": "dangerFullAccess"}`, `approvalPolicy: "never"`, text input) → persist turn ID → `thread/read` to verify identity and status. A missing or mismatched permission response stops before the first turn while keeping the receipt and native ID. Full Access is mandatory; the helper never falls back to restricted permissions. It does not change global configuration or service tier.
+
+After the turn starts, follow the saved task through completion using the verified thread reader and [the skill's monitoring procedure](../SKILL.md#follow-through-completion).
 
 ## Reconcile an interrupted creation
 

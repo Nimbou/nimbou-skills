@@ -105,6 +105,7 @@ test('planning skills hand off a saved plan to a separate execution task', () =>
   assert.match(handoff, /`gpt-6\.2-sol` with `low` reasoning/)
   assert.match(handoff, /`nimbou-skills:codex-native-task`/)
   assert.match(handoff, /working-tree/)
+  assert.match(handoff, /Follow the same execution task through verified completion/)
 })
 
 test('native task creation defaults to the interactive CLI and preserves explicit Desktop ownership', () => {
@@ -118,6 +119,9 @@ test('native task creation defaults to the interactive CLI and preserves explici
   assert.match(cli, /default creation route/i)
   assert.match(cli, /--sandbox danger-full-access --ask-for-approval never/)
   assert.match(cli, /Verify.*before submitting the first prompt/i)
+  assert.match(skill, /Before creating any Codex session.*commit the saved plan/)
+  assert.match(skill, /Monitor the same task until the requested work is verified complete/)
+  assert.match(cli, /Confirm the plan commit is available before opening the CLI session/)
   assert.match(cli, /`\/app` opens the saved session/)
 })
 

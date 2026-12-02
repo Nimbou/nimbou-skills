@@ -5,7 +5,7 @@ description: Use when the user asks to create or start a persistent Codex task, 
 
 # Create a Native Codex Task
 
-Create and start a persistent Codex task. Default to the interactive CLI, including from Codex Desktop. A saved CLI task can be opened in Desktop and continued there.
+Create, start, and follow a persistent Codex task through completion. Default to the interactive CLI, including from Codex Desktop. A saved CLI task can be opened in Desktop and continued there.
 
 ## Close the handoff
 
@@ -33,9 +33,11 @@ Use the standard interactive CLI for terminal-owned tasks. Do not launch or rest
 
 ## Prepare the checkout
 
-**Required sub-skill:** Use `nimbou-skills:using-git-worktrees` for isolation, setup, and baseline checks. Resolve the base revision from the requested branch or plan, or from the source checkout's current HEAD. If Desktop provisions the worktree, pin its starting branch and revision. Include the pinned checkout, base revision, plan path, and baseline checks in the initial prompt. Otherwise create the isolated worktree at the explicit base revision and target that exact checkout.
+**Required sub-skill:** Use `nimbou-skills:using-git-worktrees` for isolation, setup, and baseline checks. Resolve the base revision from the requested branch or plan, or from the source checkout's current HEAD. When preparing the worktree yourself, create it at the explicit base revision and target that exact checkout. If Desktop provisions the worktree, pin its starting branch and revision.
 
-Reuse a worktree only when it is already dedicated to this task, including retries. Use the source checkout only at the user's explicit request. Verify the checkout path and revision. Copy only the uncommitted plan and supporting files required by the authorized starting state. If preparation is blocked, report the blocker before launching the new task.
+Reuse a worktree only when it is already dedicated to this task, including retries. Use the source checkout only at the user's explicit request. Verify the checkout path and revision. Carry forward only the plan and supporting files required by the authorized starting state.
+
+Before creating any Codex session for plan execution, commit the saved plan in Git. If the selected starting revision already contains the exact plan, reuse its verified commit. Otherwise create a local commit limited to the plan and its required versioned references in the prepared worktree. If Desktop will provision the worktree, prepare that commit on a local branch it can start from. Keep unrelated changes out of the commit. Verify the exact plan at its relative path in the launch revision (for example, with `git show <revision>:<plan-path>`). Record the plan commit and the launch revision in the receipt and include them, the checkout, the plan path, and baseline checks in the handoff. Resolve any preparation blocker before launching the new task.
 
 ## Create and start
 
@@ -44,6 +46,12 @@ Reuse a worktree only when it is already dedicated to this task, including retri
 
 On an uncertain outcome, reconcile using the same receipt and owning client before retrying. Retry creation only after verifying the earlier attempt created no task.
 
+## Follow through completion
+
+Monitor the same task until the requested work is verified complete. Use bounded waits with the owning client's status interface. Use the live PTY for the interactive CLI, `wait_threads` with the saved ID and cursor in Desktop when available, or the verified App Server thread reader for that route. Keep following after the first turn if the task has remaining work. Review the final result and the requested validation evidence before reporting completion.
+
+Report meaningful progress and relay any decision or approval required from the user. Handle recoverable failures within scope and resume monitoring the same task. If completion is blocked by an action only the user can take or by loss of access to the task, report the exact blocker and the last verified status.
+
 ## Report
 
-Give the route, task ID and name, verified model and effort, Full Access, checkout, and turn state. State separately which client owns execution and whether the saved task is visible in Desktop.
+Give the route, task ID and name, verified model and effort, Full Access, checkout, plan commit when applicable, and verified outcome. State separately which client owns execution and whether the saved task is visible in Desktop.
